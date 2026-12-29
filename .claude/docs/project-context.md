@@ -1,0 +1,22 @@
+# Project context
+
+Backend API for managing departments, students, courses and enrollments. There is no frontend in this repository.
+
+| Area | Choice |
+| --- | --- |
+| Runtime | Node.js `^20.19 \|\| ^22.12 \|\| >=24`, CommonJS, plain JavaScript |
+| HTTP | Express 5, helmet, cors, morgan |
+| Database | PostgreSQL through Prisma 7 with the `@prisma/adapter-pg` driver adapter |
+| Validation | zod 4, for requests and environment variables |
+| Tests | Built-in `node:test` |
+
+## Environment
+
+Variables are listed in `.env.example` and validated in `src/config/env.js`; the app refuses to start if one is invalid or the database is unreachable.
+
+- `CORS_ORIGIN`: `*` or a comma-separated list of origins
+- `NODE_ENV=production` switches request logs to the `combined` format
+
+## Deployment
+
+No Docker, CI or deployment configuration exists yet. Document it here when it is added.
