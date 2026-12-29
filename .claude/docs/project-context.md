@@ -17,6 +17,15 @@ Variables are listed in `.env.example` and validated in `src/config/env.js`; the
 - `CORS_ORIGIN`: `*` or a comma-separated list of origins
 - `NODE_ENV=production` switches request logs to the `combined` format
 
+## GitHub Actions
+
+| Workflow | Runs when | Does |
+| --- | --- | --- |
+| `claude-code-review.yml` | A pull request is opened, updated, reopened or marked ready | Claude reviews it and comments on the pull request |
+| `claude.yml` | `@claude` is mentioned in an issue, comment or review | Claude carries out the request |
+
+Both need the `CLAUDE_CODE_OAUTH_TOKEN` repository secret. No workflow runs the unit tests, so run `npm test` before committing.
+
 ## Deployment
 
-No Docker, CI or deployment configuration exists yet. Document it here when it is added.
+No Docker or deployment configuration exists yet. Document it here when it is added.
