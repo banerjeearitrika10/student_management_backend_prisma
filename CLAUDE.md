@@ -39,6 +39,7 @@ Read `core.md` before changing code, and the others when they are relevant. Keep
 | [architecture.md](.claude/docs/architecture.md) | Data model, request flow, shared pieces |
 | [features.md](.claude/docs/features.md) | All active features (current state) |
 | [known-issues.md](.claude/docs/known-issues.md) | Gaps, constraints, edge cases |
+| [git-workflow.md](.claude/docs/git-workflow.md) | Steps to follow after completing a development task: review, test, commit |
 | [README.md](README.md) | API contract: endpoints, query parameters, request bodies |
 
 These load automatically when working on matching files:
