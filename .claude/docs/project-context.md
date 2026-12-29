@@ -22,9 +22,10 @@ Variables are listed in `.env.example` and validated in `src/config/env.js`; the
 | Workflow | Runs when | Does |
 | --- | --- | --- |
 | `claude-code-review.yml` | A pull request is opened, updated, reopened or marked ready | Claude reviews it and comments on the pull request |
+| `test.yml` | A pull request is opened or updated, or `main` is pushed | Runs `npm test` on Node 20, 22 and 24 |
 | `claude.yml` | `@claude` is mentioned in an issue, comment or review | Claude carries out the request |
 
-Both need the `CLAUDE_CODE_OAUTH_TOKEN` repository secret. No workflow runs the unit tests, so run `npm test` before committing.
+The two Claude workflows need the `CLAUDE_CODE_OAUTH_TOKEN` repository secret. `test.yml` needs no secrets or database, but sets placeholder `DB_*` values because `npm ci` runs `prisma generate`, which validates them. Add a placeholder there for any new required environment variable.
 
 ## Deployment
 
